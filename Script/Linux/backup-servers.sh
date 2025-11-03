@@ -28,22 +28,38 @@ fi
 SERVERS=()
 MAX_BACKUPS=10
 current_server=""
-declare -A server_data
+server_name=""
+server_host=""
+server_port=""
+server_username=""
+server_password=""
+server_remote_path=""
+server_local_folder=""
 
 while IFS= read -r line || [ -n "$line" ]; do
-    # Skip comments and empty lines
-    [[ "$line" =~ ^[[:space:]]*# ]] && continue
-    [[ -z "${line// }" ]] && continue
+    # Remove inline comments
+    line="${line%%#*}"
+    # Trim whitespace
+    line="${line#"${line%%[![:space:]]*}"}"
+    line="${line%"${line##*[![:space:]]}"}"
+    
+    # Skip empty lines
+    [[ -z "$line" ]] && continue
     
     # Check for server section
-    if [[ "$line" =~ ^\[SERVER_[0-9]+\] ]]; then
+    if [[ "$line" =~ ^\[SERVER_[0-9]+\]$ ]]; then
         # Save previous server if exists
-        if [ -n "$current_server" ]; then
-            SERVERS+=("${server_data[Name]}|${server_data[Host]}|${server_data[Port]}|${server_data[Username]}|${server_data[Password]}|${server_data[Remote_Path]}|${server_data[Local_Folder]}")
-            unset server_data
-            declare -A server_data
+        if [ -n "$current_server" ] && [ -n "$server_name" ]; then
+            SERVERS+=("${server_name}|${server_host}|${server_port}|${server_username}|${server_password}|${server_remote_path}|${server_local_folder}")
         fi
         current_server="$line"
+        server_name=""
+        server_host=""
+        server_port=""
+        server_username=""
+        server_password=""
+        server_remote_path=""
+        server_local_folder=""
         continue
     fi
     
@@ -54,17 +70,38 @@ while IFS= read -r line || [ -n "$line" ]; do
         value="${value#"${value%%[![:space:]]*}"}" # trim leading whitespace
         value="${value%"${value##*[![:space:]]}"}" # trim trailing whitespace
         
-        if [ "$key" = "MAX_BACKUPS" ]; then
-            MAX_BACKUPS="$value"
-        elif [ -n "$current_server" ]; then
-            server_data[$key]="$value"
-        fi
+        case "$key" in
+            MAX_BACKUPS)
+                MAX_BACKUPS="$value"
+                ;;
+            Name)
+                [ -n "$current_server" ] && server_name="$value"
+                ;;
+            Host)
+                [ -n "$current_server" ] && server_host="$value"
+                ;;
+            Port)
+                [ -n "$current_server" ] && server_port="$value"
+                ;;
+            Username)
+                [ -n "$current_server" ] && server_username="$value"
+                ;;
+            Password)
+                [ -n "$current_server" ] && server_password="$value"
+                ;;
+            Remote_Path)
+                [ -n "$current_server" ] && server_remote_path="$value"
+                ;;
+            Local_Folder)
+                [ -n "$current_server" ] && server_local_folder="$value"
+                ;;
+        esac
     fi
 done < "$CONFIG_FILE"
 
 # Save last server
-if [ -n "$current_server" ] && [ ${#server_data[@]} -gt 0 ]; then
-    SERVERS+=("${server_data[Name]}|${server_data[Host]}|${server_data[Port]}|${server_data[Username]}|${server_data[Password]}|${server_data[Remote_Path]}|${server_data[Local_Folder]}")
+if [ -n "$current_server" ] && [ -n "$server_name" ]; then
+    SERVERS+=("${server_name}|${server_host}|${server_port}|${server_username}|${server_password}|${server_remote_path}|${server_local_folder}")
 fi
 
 # Colors (Blue Theme)
