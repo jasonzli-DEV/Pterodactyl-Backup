@@ -344,7 +344,8 @@ WRAPPEREOF
                         fi
                     done
                     
-                    echo -ne "\r  ${LIGHT_BLUE}[${bar}] ${percent}%${NC} | Files: ${current_count} | Downloaded: ${current_size_mb}/${estimated_size_mb} MB | Speed: ${speed} MB/s   "
+                    # Clear line and print progress bar (stay on same line)
+                    printf "\r\033[K  [${bar}] ${percent}%% | Files: ${current_count} | Downloaded: ${current_size_mb}/${estimated_size_mb} MB | Speed: ${speed} MB/s   " >&2
                 else
                     local filled=$((elapsed % (bar_width + 1)))
                     local bar=""
@@ -356,10 +357,11 @@ WRAPPEREOF
                         fi
                     done
                     
-                    echo -ne "\r  ${LIGHT_BLUE}[${bar}]${NC} Files: ${current_count} | Downloaded: ${current_size_mb} MB | Speed: ${speed} MB/s   "
+                    # Clear line and print progress bar (stay on same line)
+                    printf "\r\033[K  [${bar}] Files: ${current_count} | Downloaded: ${current_size_mb} MB | Speed: ${speed} MB/s   " >&2
                 fi
             else
-                echo -ne "\r  ${BLUE}Connecting and downloading...${NC}   "
+                printf "\r\033[K  Connecting and downloading...   " >&2
             fi
         fi
         sleep 0.5
