@@ -281,6 +281,12 @@ download_via_sftp() {
         fi
     fi
     
+    # Convert to integer for comparisons (strip decimals)
+    local estimated_size_int=${estimated_size_mb%%.*}
+    if [ -z "$estimated_size_int" ]; then
+        estimated_size_int=0
+    fi
+    
     # Create wrapper script
     local wrapper_script=$(mktemp)
     chmod 700 "$wrapper_script"
@@ -301,7 +307,7 @@ WRAPPEREOF
     
     local start_time=$(date +%s)
     
-    if [ "$estimated_size_mb" -gt 0 ]; then
+    if [ "$estimated_size_int" -gt 0 ]; then
         echo -e "  ${BLUE}Downloading from ${hostname} (estimated: ${estimated_size_mb} MB)...${NC}"
     else
         echo -e "  ${BLUE}Downloading from ${hostname}...${NC}"
@@ -320,12 +326,14 @@ WRAPPEREOF
                 local bar_width=30
                 local percent=0
                 
-                if [ "$estimated_size_mb" -gt 0 ]; then
+                if [ "$estimated_size_int" -gt 0 ]; then
                     percent=$(echo "scale=0; ($current_size_mb * 100) / $estimated_size_mb" | bc 2>/dev/null || echo "0")
+                    percent=${percent%%.*}  # Ensure integer
                     if [ "$percent" -gt 100 ]; then
                         percent=100
                     fi
                     local filled=$(echo "scale=0; ($bar_width * $percent) / 100" | bc 2>/dev/null || echo "0")
+                    filled=${filled%%.*}  # Ensure integer
                     
                     local bar=""
                     for ((i=0; i<bar_width; i++)); do
