@@ -1,0 +1,107 @@
+# ============================================================================
+# Pterodactyl Minecraft Server Backup Configuration - EXAMPLE
+# ============================================================================
+# INSTRUCTIONS: 
+#   1. Copy this file and rename it to: backup-config.conf
+#   2. Fill in the blanks below with your server information
+#   3. Save the file
+#   4. Run the backup script!
+# 
+# WHERE TO FIND YOUR INFO:
+#   1. Log into your Pterodactyl panel
+#   2. Go to your server → Settings tab
+#   3. Look for "SFTP Details" section
+# ============================================================================
+
+# ============================================================================
+# BACKUP SETTINGS
+# ============================================================================
+
+# How many backups to keep per server? (Older ones are deleted automatically)
+MAX_BACKUPS: 10
+
+# ============================================================================
+# SERVER CONFIGURATIONS - FILL IN THE BLANKS!
+# ============================================================================
+
+# ╔═══════════════════════════════════════════════════════════════════════╗
+# ║                          SERVER 1                                     ║
+# ╚═══════════════════════════════════════════════════════════════════════╝
+
+[SERVER_1]
+Name: MyMinecraftServer
+Host: panel.example.com
+Port: 2022
+Username: myuser.abc12345
+Password: MySecurePassword123
+Remote_Path: /home/container/
+Local_Folder: MyMinecraftServer
+
+# ╔═══════════════════════════════════════════════════════════════════════╗
+# ║                          SERVER 2                                     ║
+# ╚═══════════════════════════════════════════════════════════════════════╝
+
+[SERVER_2]
+Name: SurvivalServer
+Host: panel.example.com
+Port: 2022
+Username: myuser.def67890
+Password: AnotherPassword456
+Remote_Path: /home/container/
+Local_Folder: SurvivalServer
+
+# ╔═══════════════════════════════════════════════════════════════════════╗
+# ║                     ADD MORE SERVERS BELOW                            ║
+# ╚═══════════════════════════════════════════════════════════════════════╝
+#
+# Copy and paste this template to add more servers:
+#
+# [SERVER_3]
+# Name: 
+# Host: 
+# Port: 2022
+# Username: 
+# Password: 
+# Remote_Path: /home/container/
+# Local_Folder: 
+#
+# ============================================================================
+
+# ============================================================================
+# NOTES & TIPS
+# ============================================================================
+#
+# 🔒 SECURITY:
+#    - Keep this file safe! It contains your passwords in plain text
+#    - Don't share this file or upload to public repositories
+#    - Set permissions: chmod 600 backup-config.conf (macOS/Linux)
+#    - Add backup-config.conf to .gitignore if using git
+#
+# 📁 WHERE BACKUPS ARE SAVED:
+#    - Backups go to: [Your Desktop]/TinyFun Backups/[ServerName]/
+#    - File format: 11-02-2025.zip, 11-02-2025_2.zip, etc.
+#
+# ✏️ FILLING IN THE BLANKS:
+#    - Name: Any friendly name you want (displayed in menu)
+#    - Host: From Pterodactyl SFTP Details (e.g., panel.example.com)
+#    - Port: Usually 2022 (from Pterodactyl SFTP Details)
+#    - Username: From Pterodactyl SFTP Details (format: username.serverid)
+#    - Password: Your server password
+#    - Remote_Path: Usually /home/container/ (don't change unless needed)
+#    - Local_Folder: Folder name where backups are saved
+#
+# 📝 EXAMPLE PTERODACTYL SFTP DETAILS:
+#    Server Address: panel.example.com:2022
+#    Username: myuser.abc12345
+#    
+#    Fill in like this:
+#    Host: panel.example.com
+#    Port: 2022
+#    Username: myuser.abc12345
+#
+# ❓ NEED HELP?
+#    - Check the README.md files in each platform folder
+#    - Verify your SFTP details in Pterodactyl panel
+#    - Test connection with an SFTP client like FileZilla first
+#
+# ============================================================================

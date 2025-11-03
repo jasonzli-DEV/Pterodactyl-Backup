@@ -1,0 +1,30 @@
+# Backup files
+*.zip
+.temp/
+TinyHUB/
+TinyPVP/
+TinySMP/
+TinyVLO/
+
+# Configuration file (contains passwords!)
+Script/backup-config.conf
+
+# Log files
+Script/macOS/backup-errors.log
+Script/macOS/.backup-sizes.cache
+Script/Linux/backup-errors.log
+Script/Linux/.backup-sizes.cache
+Script/Windows/backup-errors.log
+Script/Windows/.backup-sizes.cache
+
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.log
